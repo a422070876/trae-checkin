@@ -2,6 +2,9 @@
 // 凭据来自环境变量 WORKBUDDY_CREDENTIALS，可以是单个对象或数组：
 //   [{ accessToken, uid, domain, expiresAt, accountName }, ...]
 const API_BASE = 'https://www.codebuddy.cn/v2/billing/meter';
+// 不同账号属于不同站点（workbuddy.cn / workbuddy.ai / codebuddy.cn），
+// 接口必须走各自 domain 对应的主机，否则会 401。
+const apiBase = (domain) => `https://${(domain || 'www.codebuddy.cn').replace(/^https?:\/\//, '')}/v2/billing/meter`;
 const STATUS_PATH = '/checkin-activity-status';
 const CLAIM_PATH = '/daily-checkin';
 
@@ -43,7 +46,7 @@ async function api(path, cred, attempt = 1) {
     'Content-Type': 'application/json',
   };
   try {
-    const res = await fetch(API_BASE + path, {
+    const res = await fetch(apiBase(cred.domain) + path, {
       method: 'POST',
       headers,
       body: '{}',
