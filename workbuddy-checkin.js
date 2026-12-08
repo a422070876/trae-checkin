@@ -26,7 +26,16 @@ function loadAccounts() {
   for (const c of list) {
     if (!c.accessToken || !c.uid) throw new Error('凭据缺少 accessToken 或 uid');
   }
-  // 可选：WORKBUDDY_ACCOUNT_INDEX=1/2 时只处理指定序号的账号（用于账号错峰签到）
+  // 优先按账号 uid 精确选择（推荐）：WORKBUDDY_UID=<uid>
+  const wantUid = (process.env.WORKBUDDY_UID || '').trim();
+  if (wantUid) {
+    const hit = list.filter((c) => String(c.uid) === wantUid);
+    if (!hit.length) {
+      throw new Error(`WORKBUDDY_UID=${wantUid} 不在凭据中（现有：${list.map((c) => c.uid).join(', ')}）`);
+    }
+    return hit;
+  }
+  // 兼容旧配置：WORKBUDDY_ACCOUNT_INDEX=1/2 按序号选择
   const idx = process.env.WORKBUDDY_ACCOUNT_INDEX;
   if (idx) {
     const n = Number(idx);
