@@ -31,6 +31,12 @@ jobs:
           CHECKIN_STATE_FILE: state/account-a.json
         run: node checkin.js
 
+      - name: 魔搭每日领取魔粒
+        continue-on-error: true
+        env:
+          MODELSCOPE_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
+        run: node modelscope-checkin.js
+
       - name: 提交签到状态
         if: always()
         run: |
