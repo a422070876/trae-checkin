@@ -20,7 +20,9 @@ const BASES = SITE === 'ai'
   : ['https://modelscope.cn', 'https://modelscope.ai'];
 
 const HEADERS = {
+  // 网页登录态的 cookie（m_session_id）就是这里的关键，Bearer 头同时带上无副作用
   Authorization: `Bearer ${TOKEN}`,
+  Cookie: `m_session_id=${TOKEN}`,
   Accept: 'application/json',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   Referer: 'https://modelscope.cn/',
