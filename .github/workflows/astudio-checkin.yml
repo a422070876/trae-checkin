@@ -1,0 +1,31 @@
+name: AStudio 每日签到
+
+on:
+  schedule:
+    # GitHub Actions 的 cron 是 UTC；两条分别对应北京时间 09:20 和 13:20（兜底）
+    - cron: '20 1 * * *'
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astudio-checkin
+  cancel-in-progress: false
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 执行 AStudio 签到
+        env:
+          ASTUDIO_CREDENTIALS: ${{ secrets.ASTUDIO_CREDENTIALS }}
+        run: node astudio-checkin.js
