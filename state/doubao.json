@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-24",
+  "accounts": {
+    "account1": {
+      "success": false,
+      "updatedAt": "2026-12-24T02:03:15.004Z",
+      "lastError": "接口返回错误 code=710010702 msg=系统错误 raw={\"data\":null,\"code\":710010702,\"msg\":\"系统错误\",\"message\":\"system error\",\"error\":{\"code\":710010702,\"message\":\"系统错误\",\"locale\":\"zh\"}}",
+      "authExpired": false
+    },
+    "account2": {
+      "success": true,
+      "date": "2026-12-24",
+      "reward": 200,
+      "days": 2,
+      "idempotent": true,
+      "updatedAt": "2026-12-24T02:03:15.552Z",
+      "lastError": null
+    }
+  },
+  "updatedAt": "2026-12-24T02:03:15.552Z"
+}
