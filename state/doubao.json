@@ -3,7 +3,7 @@
   "accounts": {
     "account1": {
       "success": false,
-      "updatedAt": "2026-12-29T07:40:38.458Z",
+      "updatedAt": "2026-12-29T09:26:06.251Z",
       "lastError": "接口返回错误 code=710010702 msg=系统错误 raw={\"data\":null,\"code\":710010702,\"msg\":\"系统错误\",\"message\":\"system error\",\"error\":{\"code\":710010702,\"message\":\"系统错误\",\"locale\":\"zh\"}}",
       "authExpired": false
     },
@@ -17,5 +17,5 @@
       "lastError": null
     }
   },
-  "updatedAt": "2026-12-29T07:40:38.458Z"
+  "updatedAt": "2026-12-29T09:26:06.251Z"
 }
