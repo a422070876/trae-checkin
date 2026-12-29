@@ -1,21 +1,18 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "accounts": {
     "account1": {
       "success": false,
-      "updatedAt": "2026-12-29T12:22:43.934Z",
+      "updatedAt": "2026-12-29T16:30:35.797Z",
       "lastError": "接口返回错误 code=710010702 msg=系统错误 raw={\"data\":null,\"code\":710010702,\"msg\":\"系统错误\",\"message\":\"system error\",\"error\":{\"code\":710010702,\"message\":\"系统错误\",\"locale\":\"zh\"}}",
       "authExpired": false
     },
     "account2": {
-      "success": true,
-      "date": "2026-12-29",
-      "reward": 200,
-      "days": 2,
-      "idempotent": true,
-      "updatedAt": "2026-12-29T06:57:34.421Z",
-      "lastError": null
+      "success": false,
+      "updatedAt": "2026-12-29T16:30:36.304Z",
+      "lastError": "接口返回错误 code=710010702 msg=系统错误 raw={\"data\":null,\"code\":710010702,\"msg\":\"系统错误\",\"message\":\"system error\",\"error\":{\"code\":710010702,\"message\":\"系统错误\",\"locale\":\"zh\"}}",
+      "authExpired": false
     }
   },
-  "updatedAt": "2026-12-29T12:22:43.934Z"
+  "updatedAt": "2026-12-29T16:30:36.304Z"
 }
