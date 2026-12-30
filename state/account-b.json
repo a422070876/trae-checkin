@@ -1,8 +1,8 @@
 {
   "date": "2026-12-30",
-  "success": false,
+  "success": true,
   "credits": null,
-  "source": "claim",
-  "lastError": "当前设备今日已经签到，请明日再来哦～",
-  "updatedAt": "2026-12-30T02:36:27.729Z"
+  "source": "claim-already",
+  "lastError": null,
+  "updatedAt": "2026-12-30T03:15:30.367Z"
 }
