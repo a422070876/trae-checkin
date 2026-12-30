@@ -169,6 +169,13 @@ async function postJson(url, headers, budgetMs = RETRY_BUDGET_MS) {
     saveState({ date: today, success: true, credits: cd.credits ?? 200, source: 'claim', lastError: null });
   } else {
     const reason = claim.message || JSON.stringify(claim);
+    // 服务端提示「当前设备今日已经签到」说明当天积分已经在账，不是失败，
+    // 按成功记录状态，避免同一天被定时任务反复重试并标红。
+    if (/已经签到|已签到|already\s*sign/i.test(reason)) {
+      log(`今日已签到（服务端提示：${reason}），按成功处理`);
+      saveState({ date: today, success: true, credits: null, source: 'claim-already', lastError: null });
+      return;
+    }
     saveState({ date: today, success: false, credits: null, source: 'claim', lastError: reason });
     fail(`签到失败: ${reason}`);
   }
